@@ -1,4 +1,3 @@
-function toggleMenu() { document.body.classList.toggle('nav-mobile-open'); }
 
 (function () {
   // Active nav item
@@ -160,3 +159,80 @@ function footerSubmit(e) {
       setTimeout(function () { btn.disabled = false; note.innerHTML = original; }, 6000);
     });
 }
+
+// ── Phone app layer ──
+(function () {
+  var page = document.body.getAttribute('data-page');
+  // Tab bar: highlight the section you're in
+  var tabOf = { home: 'home', how: 'how', who: 'who', projects: 'projects', survey: 'survey' };
+  document.querySelectorAll('.tabbar .tb').forEach(function (t) {
+    if (t.getAttribute('data-tab') === tabOf[page]) { t.classList.add('on'); t.setAttribute('aria-current', 'page'); }
+  });
+
+  // Bottom sheets
+  var sheet = document.querySelector('.sheet');
+  var scrim = document.querySelector('.sheet-scrim');
+  if (!sheet) return;
+  var lastFocus = null;
+  function openSheet(name) {
+    lastFocus = document.activeElement;
+    sheet.querySelectorAll('.sh-body').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-sheet') === name); });
+    sheet.setAttribute('aria-label', name === 'product' ? 'Product' : name === 'who' ? "Who it's for" : 'Menu');
+    sheet.hidden = false; scrim.hidden = false; sheet.scrollTop = 0;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { document.body.classList.add('sheet-open'); }); });
+    var first = sheet.querySelector('.sh-body.on a');
+    if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, 50);
+  }
+  function closeSheet() {
+    if (sheet.hidden) return;
+    document.body.classList.remove('sheet-open');
+    sheet.style.transform = '';
+    setTimeout(function () { sheet.hidden = true; scrim.hidden = true; }, 320);
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
+  }
+  window.gaiaOpenSheet = openSheet;
+  document.querySelectorAll('[data-sheet]').forEach(function (b) {
+    if (b.tagName === 'BUTTON') b.addEventListener('click', function () { openSheet(b.getAttribute('data-sheet')); });
+  });
+  scrim.addEventListener('click', closeSheet);
+  sheet.querySelector('.sh-close').addEventListener('click', closeSheet);
+  sheet.addEventListener('click', function (e) { if (e.target.closest('a')) closeSheet(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
+  // Swipe down to close
+  var y0 = null, dy = 0;
+  sheet.addEventListener('touchstart', function (e) { if (sheet.scrollTop > 0) return; y0 = e.touches[0].clientY; dy = 0; sheet.classList.add('dragging'); }, { passive: true });
+  sheet.addEventListener('touchmove', function (e) { if (y0 === null) return; dy = Math.max(0, e.touches[0].clientY - y0); sheet.style.transform = 'translateY(' + dy + 'px)'; }, { passive: true });
+  sheet.addEventListener('touchend', function () { if (y0 === null) return; sheet.classList.remove('dragging'); y0 = null; if (dy > 90) closeSheet(); else sheet.style.transform = ''; });
+})();
+
+// Menu button: a bottom sheet on phones, the existing menu elsewhere
+function toggleMenu() {
+  if (window.matchMedia('(max-width: 860px)').matches && window.gaiaOpenSheet) { window.gaiaOpenSheet('menu'); return; }
+  document.body.classList.toggle('nav-mobile-open');
+}
+
+// Swipe rows on phones: card stacks scroll sideways, with dots
+(function () {
+  var sel = '.xcards, .press, .press-more, .kit, .d-grid.c4, .proj-grid, .p-cards.n3, .photo-steps, .phase-grid';
+  document.querySelectorAll(sel).forEach(function (row) {
+    var items = Array.prototype.filter.call(row.children, function (c) { return c.nodeType === 1; });
+    if (items.length < 2) return;
+    row.classList.add('swipe');
+    var dots = document.createElement('div');
+    dots.className = 'swipe-dots';
+    dots.setAttribute('aria-hidden', 'true');
+    items.forEach(function (it, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.tabIndex = -1;
+      b.addEventListener('click', function () { row.scrollTo({ left: it.offsetLeft - row.offsetLeft - 20, behavior: 'smooth' }); });
+      dots.appendChild(b);
+    });
+    row.insertAdjacentElement('afterend', dots);
+    function update() {
+      var w = items[0].offsetWidth + 12, i = Math.round(row.scrollLeft / (w || 1));
+      Array.prototype.forEach.call(dots.children, function (d, j) { d.classList.toggle('on', j === Math.min(i, items.length - 1)); });
+    }
+    row.addEventListener('scroll', function () { requestAnimationFrame(update); }, { passive: true });
+    update();
+  });
+})();

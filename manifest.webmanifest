@@ -1,0 +1,38 @@
+{
+  "name": "Gaia: Power Where the Grid Isn't",
+  "short_name": "Gaia",
+  "description": "Off-grid power, lighting and greenery without trenching.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
+  "icons": [
+    {
+      "src": "https://res.cloudinary.com/datkwsoom/image/upload/c_crop,x_220,y_190,w_590,h_820/w_192,h_192,c_pad,b_white/v1771647010/Gaia_logo_gqqim9.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://res.cloudinary.com/datkwsoom/image/upload/c_crop,x_220,y_190,w_590,h_820/w_512,h_512,c_pad,b_white/v1771647010/Gaia_logo_gqqim9.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Site survey",
+      "url": "/site-survey"
+    },
+    {
+      "name": "How it works",
+      "url": "/how-it-works"
+    },
+    {
+      "name": "Contact",
+      "url": "/contact"
+    }
+  ]
+}

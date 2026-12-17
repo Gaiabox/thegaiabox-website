@@ -1,0 +1,5 @@
+# Search and AI crawlers welcome, including AI training (decided 2026-12-17)
+User-agent: *
+Allow: /
+
+Sitemap: https://thegaiabox.com/sitemap.xml

@@ -1446,3 +1446,4 @@ nav.is-scrolling { background: rgba(250,251,249,0.58); backdrop-filter: saturate
 .feat-media .vid-frame { max-width: 320px; }
 @media (max-width: 600px) { .vid-frame, .feat-media .vid-frame { max-width: 290px; } }
 .band .section-p + .section-p { margin-top: 12px; } .band .band-text > .btn-light { margin-top: 26px; }
+.hp { display: none !important; }

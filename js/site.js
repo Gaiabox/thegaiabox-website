@@ -101,9 +101,8 @@ function handleSubmit(e) {
   btn.setAttribute('data-label', label);
   btn.textContent = 'Sending...';
   btn.disabled = true;
-  fetch('https://formspree.io/f/xaqkzvkp', { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
-    .then(function (res) {
-      if (!res.ok) throw new Error('Form error');
+  sendForm(form)
+    .then(function () {
       btn.textContent = 'Sent';
       note.textContent = 'Thanks. We will be in touch within one business day.';
       form.reset();
@@ -146,9 +145,8 @@ function footerSubmit(e) {
   var original = note.innerHTML;
   btn.disabled = true;
   note.textContent = 'Sending...';
-  fetch('https://formspree.io/f/xaqkzvkp', { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
-    .then(function (res) {
-      if (!res.ok) throw new Error('Form error');
+  sendForm(form)
+    .then(function () {
       note.textContent = 'Thanks. We will be in touch within one business day.';
       form.reset();
     })
@@ -307,3 +305,28 @@ function toggleMenu() {
     io.observe(v);
   });
 })();
+
+
+// Forms: saved in Netlify Forms (contact, site-survey, footer-signup), with a copy to Formspree for email alerts.
+// Checkbox groups are joined into one comma-separated value so Netlify keeps every choice.
+function sendForm(form) {
+  var fd = new FormData(form);
+  var joined = {};
+  fd.forEach(function (v, k) { joined[k] = (k in joined && joined[k] !== '') ? joined[k] + ', ' + v : v; });
+  if (joined['bot-field']) return Promise.resolve();
+  var body = new URLSearchParams();
+  Object.keys(joined).forEach(function (k) { body.append(k, joined[k]); });
+  var toNetlify = fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() })
+    .then(function (r) { if (!r.ok) throw new Error('netlify ' + r.status); return true; });
+  var copy = new FormData();
+  Object.keys(joined).forEach(function (k) { if (k !== 'form-name' && k !== 'bot-field') copy.append(k, joined[k]); });
+  var toFormspree = fetch('https://formspree.io/f/xaqkzvkp', { method: 'POST', body: copy, headers: { 'Accept': 'application/json' } })
+    .then(function (r) { if (!r.ok) throw new Error('formspree ' + r.status); return true; });
+  // Success if either one saved it
+  return new Promise(function (resolve, reject) {
+    var failed = 0;
+    [toNetlify, toFormspree].forEach(function (p) {
+      p.then(resolve, function () { failed += 1; if (failed === 2) reject(new Error('Form error')); });
+    });
+  });
+}

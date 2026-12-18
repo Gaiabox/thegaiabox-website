@@ -75,7 +75,7 @@
     <p>We use what you send to answer your question, follow up about your site and prepare a proposal if you ask for one. We do not sell your information.</p>
 
     <h2>Services we use</h2>
-    <p>Our forms are delivered to us by Formspree, a form service that receives and stores submissions on our behalf. Our typeface is loaded from Google Fonts, which receives your IP address when the page loads. This site does not use advertising or tracking cookies.</p>
+    <p>Our forms are delivered to us through Netlify, our web host, and Formspree, a form service. Both receive and store submissions on our behalf. Our typeface is loaded from Google Fonts, which receives your IP address when the page loads. This site does not use advertising or tracking cookies.</p>
 
     <h2>Your choices</h2>
     <p>To see, correct or delete what you have sent us, email <a href="mailto:james@thegaiabox.com">james@thegaiabox.com</a>.</p>
@@ -106,7 +106,7 @@
     </div>
   </div>
   <div class="ft-bottom">
-    <form class="ft-signup" onsubmit="footerSubmit(event)">
+    <form class="ft-signup" name="footer-signup" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="footerSubmit(event)"><input type="hidden" name="form-name" value="footer-signup"><p class="hp" hidden><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
       <label for="ft-email">Get a call about your site</label>
       <input type="hidden" name="form_type" value="Footer call request">
       <div class="ft-field">

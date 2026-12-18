@@ -71,7 +71,7 @@
     <h1 class="cs-title">Get in <span class="cs-outline">touch<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 40 3, 85 11, 130 6 S 185 5, 197 8"/><path class="thin" d="M8 12 C 60 8, 120 13, 192 10"/></svg></span></h1>
     <p class="cs-lead">Questions, partnerships, press or anything else. Send a note and a real person replies within one business day.</p>
     <div class="cs-grid">
-      <form class="cs-form" onsubmit="handleSubmit(event)">
+      <form class="cs-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="handleSubmit(event)"><input type="hidden" name="form-name" value="contact"><p class="hp" hidden><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <input type="hidden" name="form_type" value="Contact message">
         <div class="form-group"><label for="f-name">Full name*</label><input id="f-name" type="text" name="name" placeholder="Enter your full name..." autocomplete="name" required></div>
         <div class="form-group"><label for="f-email">Email address*</label><input id="f-email" type="email" name="email" placeholder="Enter your email address..." autocomplete="email" required></div>
@@ -125,7 +125,7 @@
     </div>
   </div>
   <div class="ft-bottom">
-    <form class="ft-signup" onsubmit="footerSubmit(event)">
+    <form class="ft-signup" name="footer-signup" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="footerSubmit(event)"><input type="hidden" name="form-name" value="footer-signup"><p class="hp" hidden><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
       <label for="ft-email">Get a call about your site</label>
       <input type="hidden" name="form_type" value="Footer call request">
       <div class="ft-field">

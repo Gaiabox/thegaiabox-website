@@ -1404,3 +1404,45 @@ nav.is-scrolling { background: rgba(250,251,249,0.58); backdrop-filter: saturate
   .swipe.steps > *, .swipe.timeline > * { height: 100%; }
 }
 @media (max-width: 600px) { .stats-row > :nth-child(odd):last-child { grid-column: span 2; } }
+
+/* ── Story bands: agriculture (green) and safety (night) ── */
+.band { color: #fff; }
+.band-green { background: #1B4220; }
+.band-night { background: #0D110E; }
+.band .label { color: #A9D8A2; }
+.band .section-h { color: #fff; }
+.band .section-h em { color: #A9D8A2; }
+.band-night .section-h em { color: #F3D58A; }
+.band-night .label { color: #F3D58A; }
+.band .section-p { color: rgba(255,255,255,0.84); }
+.band-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 5vw, 88px); align-items: center; }
+.band-grid.reverse .band-media { order: -1; }
+.band-media .frame { border-radius: 22px; }
+.band-media .frame img { width: 100%; height: 100%; object-fit: cover; }
+.band-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 28px 0 30px; }
+.band-stats > div { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.10); border-radius: 16px; padding: 16px 16px 18px; }
+.band-stats .n { display: block; font-size: clamp(24px, 2.2vw, 32px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+.band-stats .l { display: block; font-size: 14px; line-height: 1.4; color: rgba(255,255,255,0.74); margin-top: 6px; }
+.band .ticks li { color: rgba(255,255,255,0.9); }
+.band-night .ticks li::before { background-color: #C9A227; }
+.band-note { font-size: 15px; line-height: 1.55; color: rgba(255,255,255,0.62); margin-top: 4px; max-width: 620px; }
+.band-media .frame { max-width: 640px; margin-left: auto; margin-right: auto; }
+@media (max-width: 860px) {
+  .band-grid { grid-template-columns: 1fr; }
+  .band-grid.reverse .band-media { order: 0; }
+}
+@media (max-width: 600px) {
+  .band-stats { grid-template-columns: 1fr 1fr; }
+  .band-stats > :last-child { grid-column: span 2; }
+  .band-media .frame.r45 { aspect-ratio: 4 / 3; }
+}
+.callout p + p { margin-top: 14px; }
+
+/* ── Blueprint video ── */
+.band-blueprint { background: #0A1930; }
+.band-blueprint .label { color: #8FB8E8; }
+.vid-frame { position: relative; width: 100%; max-width: 340px; aspect-ratio: 9 / 16; margin: 0 auto; border-radius: 26px; overflow: hidden; background: #0A1930; box-shadow: 0 30px 70px rgba(0,0,0,0.35); }
+.vid-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.feat-media .vid-frame { max-width: 320px; }
+@media (max-width: 600px) { .vid-frame, .feat-media .vid-frame { max-width: 290px; } }
+.band .section-p + .section-p { margin-top: 12px; } .band .band-text > .btn-light { margin-top: 26px; }

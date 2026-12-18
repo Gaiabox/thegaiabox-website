@@ -287,3 +287,23 @@ function toggleMenu() {
     h.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } });
   });
 })();
+
+// Blueprint video: plays muted while on screen (captions are burned in); tap to unmute
+(function () {
+  var vids = document.querySelectorAll('video.auto-vid');
+  if (!vids.length || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting && e.intersectionRatio >= 0.5) {
+        if (v.dataset.userPaused !== '1') { v.dataset.auto = '1'; v.play().catch(function () {}); }
+      } else if (!v.paused) { v.dataset.auto = '1'; v.pause(); }
+    });
+  }, { threshold: [0, 0.5] });
+  vids.forEach(function (v) {
+    v.addEventListener('pause', function () { if (v.dataset.auto !== '1') v.dataset.userPaused = '1'; v.dataset.auto = ''; });
+    v.addEventListener('play', function () { if (v.dataset.auto !== '1') v.dataset.userPaused = ''; v.dataset.auto = ''; });
+    io.observe(v);
+  });
+})();

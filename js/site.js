@@ -213,7 +213,7 @@ function toggleMenu() {
 
 // Swipe rows on phones: card stacks scroll sideways, with dots
 (function () {
-  var sel = '.xcards, .press, .press-more, .kit, .d-grid.c4, .proj-grid, .p-cards.n3, .photo-steps, .phase-grid';
+  var sel = '.xcards, .press, .press-more, .kit, .d-grid.c4, .proj-grid, .p-cards.n3, .photo-steps, .phase-grid, .steps, .timeline, .ba';
   document.querySelectorAll(sel).forEach(function (row) {
     var items = Array.prototype.filter.call(row.children, function (c) { return c.nodeType === 1; });
     if (items.length < 2) return;
@@ -234,5 +234,56 @@ function toggleMenu() {
     }
     row.addEventListener('scroll', function () { requestAnimationFrame(update); }, { passive: true });
     update();
+  });
+})();
+
+// ── Phone pass helpers (styles only apply at 600px and below) ──
+(function () {
+  function btn(label, cls) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn-ghost ' + cls; b.textContent = label;
+    return b;
+  }
+  // FAQs: show three, then a button for the rest
+  document.querySelectorAll('.faq').forEach(function (faq) {
+    var n = faq.querySelectorAll(':scope > details').length;
+    if (n <= 4) return;
+    faq.classList.add('faq-trim');
+    var b = btn('See all ' + n + ' questions', 'faq-more');
+    b.addEventListener('click', function () { faq.classList.remove('faq-trim'); b.remove(); });
+    faq.insertAdjacentElement('afterend', b);
+  });
+  // Spec tables: fold behind "Show full specs"
+  function fold(el) {
+    el.classList.add('fold');
+    var b = btn('Show full specs', 'fold-btn');
+    b.setAttribute('aria-expanded', 'false');
+    b.addEventListener('click', function () {
+      var open = el.classList.toggle('open');
+      b.textContent = open ? 'Show less' : 'Show full specs';
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (!open) el.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    });
+    el.insertAdjacentElement('afterend', b);
+  }
+  document.querySelectorAll('.spec-wrap').forEach(fold);
+  var groups = [];
+  document.querySelectorAll('.specs-section').forEach(function (s) {
+    if (s.closest('.fold')) return;
+    var g = groups[groups.length - 1];
+    if (g && g[g.length - 1].nextElementSibling === s) g.push(s); else groups.push([s]);
+  });
+  groups.forEach(function (g) {
+    var box = document.createElement('div');
+    g[0].parentNode.insertBefore(box, g[0]);
+    g.forEach(function (s) { box.appendChild(s); });
+    fold(box);
+  });
+  // Footer link groups tap open on phones
+  if (window.matchMedia('(max-width: 600px)').matches) document.querySelectorAll('.ft-col .ft-h').forEach(function (h) {
+    h.setAttribute('role', 'button'); h.setAttribute('tabindex', '0'); h.setAttribute('aria-expanded', 'false');
+    function t() { var o = h.parentNode.classList.toggle('open'); h.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+    h.addEventListener('click', t);
+    h.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } });
   });
 })();
